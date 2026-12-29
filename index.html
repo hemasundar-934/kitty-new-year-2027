@@ -79,7 +79,10 @@
 
 <div class="divider" style="text-align:center;color:#eab2c8;letter-spacing:8px;margin:27px 0">✧ ✦ ✧</div>
 <section class="section final"><div style="font-size:46px">💌</div><div class="step">A little love note, meant only for you</div><h2>Dear Kitty,</h2><div class="letter">As 2027 begins, I hope it brings you the kind of happiness that finds you in the smallest moments — a laugh you didn't expect, a dream getting closer, a peaceful morning, and people who remind you how special you are.<br><br>I hope you feel proud of how far you've come, brave enough to try what comes next, and loved in all the ways that matter. Some people make ordinary days feel a little more golden. You do that just by being you. Thank you for being such a lovely part of my world.<br><br>I can't predict what the year will hold, but I do know this: I'd be happy to make more memories with you, share more laughs, and turn ordinary days into little stories worth remembering.<br><br><strong>Here's to fresh beginnings, beautiful surprises, and a 2027 that treats you gently. 💗</strong></div><div class="signature">If this little page could give you a hug, it would be the warmest one. With extra love, just for you ♡</div><div style="margin-top:25px"><button class="btn" data-action="finale">OPEN YOUR LAST SURPRISE 🎆</button></div><p class="feedback" id="finalMessage"></p><div class="small">YOU ARE SOMEONE WORTH CELEBRATING</div></section>
-<div class="footer">MADE WITH CARE · JUST FOR KITTY · HELLO 2027</div></main>
+<div class="footer">MADE WITH CARE · JUST FOR KITTY · HELLO 2027</div>
+<div class="midnight" id="midnightCelebration" role="dialog" aria-modal="true" aria-labelledby="midnightTitle"><div class="midnight-inner"><div style="font-size:54px">🎆 💗 🎇</div><div class="step">12 · A brand-new chapter</div><h2 id="midnightTitle">Happy New Year,<br>Kitty!</h2><p>May this year bring you soft mornings, brave dreams, unexpected magic, and a hundred little reasons to smile. And through it all, I hope we keep making our own beautiful moments — one memory at a time.</p><div style="font-size:29px;letter-spacing:8px">✨ 🌙 💞</div><button class="btn midnight-close" id="closeMidnight" type="button">KEEP THIS LITTLE MAGIC ♡</button></div></div>
+
+</main>
 <script>
 (function(){
 'use strict';
@@ -115,7 +118,8 @@ setupScratch();
 
 function tick(){const target=new Date('2027-01-01T00:00:00+05:30'),remaining=Math.max(0,target.getTime()-Date.now()),v=[Math.floor(remaining/86400000),Math.floor(remaining/3600000)%24,Math.floor(remaining/60000)%60,Math.floor(remaining/1000)%60];['days','hours','mins','secs'].forEach((id,i)=>$('#'+id).textContent=String(v[i]).padStart(2,'0'))}
 function burst(count=28){for(let i=0;i<count;i++){const el=document.createElement('span');el.className='float';el.textContent=['💗','✨','🌸','💖','✦','🎉'][Math.floor(Math.random()*6)];el.style.left=(Math.random()*100)+'vw';el.style.fontSize=(15+Math.random()*16)+'px';el.style.animationDuration=(4+Math.random()*3)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),7500)}}
-function finale(){burst(55);$('#finalMessage').textContent='Happy New Year, Kitty! May 2027 be soft on your heart, bright with possibilities, and full of reasons to smile. And here’s to the memories still waiting for us. 💗'}
+function finale(){burst(65);$('#finalMessage').textContent='Your little midnight surprise is here. 💗';$('#midnightCelebration').classList.add('show');document.body.style.overflow='hidden';} 
+$('#closeMidnight').addEventListener('click',()=>{ $('#midnightCelebration').classList.remove('show');document.body.style.overflow='';});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.action==='start')$('#start').scrollIntoView({behavior:'smooth'});else if(b.dataset.action==='finale')finale();else if(b.dataset.star!==undefined)reveal(Number(b.dataset.star));else if(b.dataset.group)choose(b)});
 if('scrollRestoration' in history)history.scrollRestoration='manual';function resetScroll(){window.scrollTo(0,0)}window.addEventListener('pageshow',resetScroll);window.addEventListener('load',function(){requestAnimationFrame(resetScroll)});initSky();tick();setInterval(tick,1000);
 })();
