@@ -92,8 +92,8 @@
 <script>
 (function(){
 'use strict';
-const $=(s,r=document)=>r.querySelector(s), $=(s,r=document)=>[...r.querySelectorAll(s)];
-const ACK_ENDPOINT=''; // Add your deployed Google Apps Script Web App URL here.
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ACK_ENDPOINT='https://script.google.com/macros/s/AKfycbxgVs5RQQYGR-W1lZhCQZrfHnPu1DRfYgnmBZzYqL-WqiB4U61p1XHoZYMGB6J9tFE7/exec';
 function sendAck(event,choice){
   if(!ACK_ENDPOINT)return;
   try{
