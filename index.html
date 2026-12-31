@@ -18,20 +18,20 @@
 .letter-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:#100817dd;backdrop-filter:blur(8px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .letter-modal.open{display:flex;animation:veilIn .35s ease both}
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
-.letter-paper{position:relative;flex:0 1 470px;width:min(100%,470px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:58px 29px 55px;border:1px solid #d7c39e;border-radius:2px 5px 3px 4px;background-color:#f7efd9;background-image:radial-gradient(ellipse at 12% 9%,#fffdf2b8 0,transparent 38%),radial-gradient(ellipse at 88% 92%,#e9d9b9aa 0,transparent 42%),repeating-linear-gradient(0deg,transparent 0,transparent 31px,#a7b8bd22 32px,#a7b8bd22 33px);color:#493a32;box-shadow:0 28px 80px #0009,0 2px 5px #fff9 inset,0 -3px 10px #8a694022 inset, inset 0 0 0 9px #f7efd9, inset 0 0 0 10px #c7b48d66;transform:rotate(-.35deg);transform-origin:top center;animation:letterUnfold .85s cubic-bezier(.2,.8,.2,1) both;font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:22px;font-weight:500;line-height:1.48;letter-spacing:.1px;text-align:left}
-.letter-paper:before{content:'';position:absolute;left:12px;right:12px;top:12px;height:24px;border-radius:50%;background:linear-gradient(180deg,#b99a6e 0%,#e4d0a7 24%,#9d805b 52%,#eadbb9 76%,#a98a62 100%);box-shadow:0 3px 5px #6e513a55,inset 0 2px 3px #fff8;pointer-events:none}
-.letter-paper:after{content:'';position:absolute;left:12px;right:12px;bottom:12px;height:24px;border-radius:50%;background:linear-gradient(180deg,#a98a62 0%,#eadbb9 24%,#9d805b 52%,#e4d0a7 76%,#b99a6e 100%);box-shadow:0 -3px 5px #6e513a55,inset 0 -2px 3px #fff8;pointer-events:none}
-.letter-paper strong{display:block;margin:2px 0 14px;font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:31px;font-weight:600;color:#754a4b;line-height:1.2}
+.letter-paper{position:relative;isolation:isolate;flex:0 1 470px;width:min(100%,470px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:76px 31px 76px;border:1px solid #c5ad83;border-radius:7px;background-color:#f4e7c8;background-image:radial-gradient(ellipse at 18% 12%,#fff9e6 0,transparent 42%),radial-gradient(ellipse at 82% 88%,#dfc99e99 0,transparent 46%),repeating-linear-gradient(0deg,transparent 0,transparent 29px,#9aab9c20 30px,#9aab9c20 31px),linear-gradient(90deg,#d9c49a30,#fff7df45 8%,transparent 18%,transparent 82%,#b79a6b26);color:#49372d;box-shadow:0 30px 85px #000a,0 0 0 5px #d9c49a,0 0 0 7px #7f654a55,inset 0 0 28px #8a684022;transform:rotate(-.25deg);transform-origin:top center;animation:letterUnfold .85s cubic-bezier(.2,.8,.2,1) both;font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:23px;font-weight:500;line-height:1.48;letter-spacing:.1px;text-align:left}
+.letter-paper:before{content:'';position:absolute;z-index:3;left:-1px;right:-1px;top:8px;height:31px;border-radius:5px;background:linear-gradient(180deg,#806343 0%,#c6a779 13%,#f0dfb8 31%,#b18e5f 52%,#e9d5aa 75%,#8e704c 100%);border:1px solid #92754f;box-shadow:0 5px 9px #5d442d55,inset 0 2px 3px #fff9,inset 0 -3px 4px #76573866;pointer-events:none}
+.letter-paper:after{content:'';position:absolute;z-index:3;left:-1px;right:-1px;bottom:8px;height:31px;border-radius:5px;background:linear-gradient(180deg,#8e704c 0%,#e9d5aa 25%,#b18e5f 50%,#f0dfb8 70%,#806343 100%);border:1px solid #92754f;box-shadow:0 -5px 9px #5d442d55,inset 0 2px 3px #fff9,inset 0 -3px 4px #76573866;pointer-events:none}
+.letter-paper strong{display:block;margin:0 0 18px;font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:31px;font-weight:600;color:#754a4b;line-height:1.2}
 .letter-paper em{display:block;text-align:right;margin-top:10px;color:#85515b;font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:25px;font-weight:600}
 .letter-close{position:sticky;top:0;float:right;border:1px solid #c5ad8c;border-radius:50%;width:34px;height:34px;background:#f8efd9;color:#80555a;font-size:18px;cursor:pointer;z-index:2;box-shadow:0 2px 8px #74434a20}
-@media(max-width:390px){.letter-paper{padding:53px 23px 30px;font-size:20px;line-height:1.48}.letter-paper strong{font-size:29px}}
+@media(max-width:390px){.letter-paper{padding:68px 23px 68px;font-size:21px;line-height:1.48}.letter-paper strong{font-size:29px}}
 @keyframes veilIn{from{opacity:0}to{opacity:1}}
 @keyframes letterUnfold{0%{opacity:0;transform:translateY(45px) scale(.72) rotateX(-18deg)}55%{opacity:1;transform:translateY(-5px) scale(1.02) rotateX(3deg)}100%{transform:translateY(0) scale(1) rotateX(0)}}
-.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
-.memory-card{min-width:0;border:1px solid #ffffff27;border-radius:15px;overflow:hidden;background:#ffffff09}
-.memory-photo{height:125px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#47203f,#24132e);color:#f8c9d9;font-size:29px;overflow:hidden}
-.memory-photo img{width:100%;height:100%;object-fit:cover}
-.memory-card p{font-size:12px;color:#f5dbe5;padding:0 10px;min-height:28px}
+.memory-grid{display:grid;grid-template-columns:1fr;gap:18px;margin:18px 0}
+.memory-card{min-width:0;border:1px solid #ffffff35;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 12px 28px #0003}
+.memory-photo{width:100%;height:auto;min-height:0;display:block;background:#24132e;overflow:hidden}
+.memory-photo img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;object-position:center;background:#1c1026}
+.memory-card p{font-size:13px;color:#f5dbe5;padding:1px 13px 2px;min-height:25px;margin:10px 0}
 .memory-card input{width:calc(100% - 16px);margin:0 8px 10px;font:10px Arial;color:#e8c8d5}
 .wish-sky{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .wish-star{min-height:78px;border:1px solid #ffffff2b;border-radius:14px;background:radial-gradient(circle at 50% 35%,#9b537b55,#ffffff08);color:#ffe8a9;font-size:28px;cursor:pointer}
@@ -53,7 +53,7 @@
 .midnight h2{font-size:clamp(39px,11vw,62px);font-weight:normal;margin:12px 0;color:#ffd7e3}
 .midnight p{font-size:16px;line-height:1.8;color:#f6dfe7}
 .midnight-close{margin-top:18px}
-@media(max-width:370px){.memory-photo{height:105px}.section{padding:20px 16px}.memory-card p{font-size:11px}}
+@media(max-width:370px){.section{padding:20px 16px}.memory-card p{font-size:12px}.letter-paper{padding-left:20px;padding-right:20px}}
 
 </style>
 </head>
@@ -80,9 +80,10 @@
 <div class="scratch-area" id="scratchArea"><div class="scratch-message" id="scratchMessage">You make my world a little brighter, Kitty. 💗</div><canvas id="scratchCanvas" aria-label="Scratch this card to reveal the message"></canvas></div><div class="small" id="scratchHint">SCRATCH THE PINK LAYER TO REVEAL</div></section>
 <section class="section"><div class="step">09 · A jar full of reasons</div><h2>Reasons I adore you 🫙</h2><p class="muted">A little jar filled with reminders of the many things that make you, you.</p>
 <div class="jar-area"><div class="jar">🏺</div><div class="jar-note" id="jarNote">Tap below and pick a little reason from my jar…</div><button class="btn" id="drawReason" type="button">PICK A REASON ♡</button></div></section>
-<section class="section"><div class="step">10 · Press play, think of us</div><h2>Our little love soundtrack 🎶</h2><p class="muted">A little soundtrack for this page, and one special song that belongs in its own moment. ♡</p>
-<div class="audio-box"><div style="font-size:15px;color:#ffe1eb">🌙 Background music · Snehithane (instrumental)</div><p class="upload-hint">The background music begins after your first tap, because Safari needs a user interaction before it allows sound.</p><audio id="backgroundMusic" src="assets/background-snehithane.mp3" loop preload="auto"></audio><div class="small" id="musicStatus">TAP ANYWHERE TO BEGIN THE MUSIC ♡</div><button class="btn secondary" id="musicToggle" type="button" style="margin-top:12px">MUTE BACKGROUND MUSIC</button></div>
-<div class="audio-box"><div style="font-size:15px;color:#ffe1eb">💗 Our special song · Arerey Manasa</div><p class="upload-hint">When this song plays, the background music will gently pause and resume when this song ends.</p><audio id="specialSong" src="assets/special-arerey-manasa.mp3" controls preload="metadata"></audio></div></section>
+<section class="section"><div class="step">10 · Press play, think of us</div><h2>Our little love soundtrack 🎶</h2><div class="audio-box" style="text-align:center;padding:18px 14px">
+<div style="font-size:17px;color:#ffe1eb;margin-bottom:8px">💗 Arerey Manasa</div>
+<audio id="specialSong" src="assets/special-arerey-manasa.mp3" controls preload="metadata"></audio>
+</div></section>
 <section class="section grand-question"><div class="step">11 · One last question</div><h2>One more year of us? 💞</h2><p class="question">Kitty, will you make more beautiful memories with me in 2027 — the silly ones, the spontaneous ones, and all the little moments in between?</p>
 <div class="choices" id="finalChoices"><button class="choice" data-finalanswer="yes">Of course. Let's make it magical. 💗</button><button class="choice" data-finalanswer="sweet">Only if you promise lots of hugs. 🥹</button></div><div class="feedback" id="finalAnswer"></div></section>
 
