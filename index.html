@@ -101,22 +101,23 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ACK_ENDPOINT='https://script.google.com/macros/s/AKfycbxgVs5RQQYGR-W1lZhCQZrfHnPu1DRfYgnmBZzYqL-WqiB4U61p1XHoZYMGB6J9tFE7/exec';
 const bgm=$('#backgroundMusic'),specialSong=$('#specialSong');
-let specialActive=false,bgmRequested=false;
-async function startBackgroundMusic(){
-  if(!bgm||specialActive||bgmRequested)return;
-  bgmRequested=true;
-  try{await bgm.play();}
-  catch(err){console.info('Browser autoplay policy prevented background music:',err);}
+let specialActive=false;
+function startBackgroundMusic(){
+  if(!bgm||specialActive||!bgm.paused)return;
+  bgm.play().catch(err=>console.info('Background music playback was blocked:',err));
 }
 function resumeBackgroundMusic(){
-  if(bgm&& !specialActive && bgm.paused){
-    bgm.play().catch(err=>console.info('Background music resume was blocked by browser policy:',err));
+  if(bgm&&!specialActive&&bgm.paused){
+    bgm.play().catch(err=>console.info('Background music resume was blocked:',err));
   }
 }
 if(bgm){
-  // Attempt audible autoplay as soon as the page has fully loaded.
+  // Try autoplay after page load; if the browser blocks it, retry on the first user interaction.
   if(document.readyState==='complete')startBackgroundMusic();
   else window.addEventListener('load',startBackgroundMusic,{once:true});
+  document.addEventListener('pointerdown',startBackgroundMusic,{once:true});
+  document.addEventListener('touchstart',startBackgroundMusic,{once:true,passive:true});
+  document.addEventListener('click',startBackgroundMusic,{once:true});
   bgm.addEventListener('canplay',()=>{if(!specialActive&&bgm.paused)resumeBackgroundMusic();});
 }
 if(specialSong){
