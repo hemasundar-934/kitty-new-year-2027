@@ -102,9 +102,19 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const ACK_ENDPOINT='https://script.google.com/macros/s/AKfycbxgVs5RQQYGR-W1lZhCQZrfHnPu1DRfYgnmBZzYqL-WqiB4U61p1XHoZYMGB6J9tFE7/exec';
 const bgm=$('#backgroundMusic'),specialSong=$('#specialSong');
 let specialActive=false;
+const musicGestureEvents=['pointerdown','touchend','click','keydown'];
+function removeMusicGestureListeners(){
+  musicGestureEvents.forEach(type=>document.removeEventListener(type,onMusicGesture));
+}
+function onMusicGesture(){
+  startBackgroundMusic();
+}
 function startBackgroundMusic(){
   if(!bgm||specialActive||!bgm.paused)return;
-  bgm.play().catch(err=>console.info('Background music playback was blocked:',err));
+  const attempt=bgm.play();
+  if(attempt&&typeof attempt.then==='function'){
+    attempt.then(()=>removeMusicGestureListeners()).catch(err=>console.info('Background music playback was blocked; will retry on the next interaction:',err));
+  }
 }
 function resumeBackgroundMusic(){
   if(bgm&&!specialActive&&bgm.paused){
@@ -112,12 +122,11 @@ function resumeBackgroundMusic(){
   }
 }
 if(bgm){
-  // Try autoplay after page load; if the browser blocks it, retry on the first user interaction.
+  // Try autoplay after page load, then keep listening for real user gestures until playback succeeds.
   if(document.readyState==='complete')startBackgroundMusic();
   else window.addEventListener('load',startBackgroundMusic,{once:true});
-  document.addEventListener('pointerdown',startBackgroundMusic,{once:true});
-  document.addEventListener('touchstart',startBackgroundMusic,{once:true,passive:true});
-  document.addEventListener('click',startBackgroundMusic,{once:true});
+  musicGestureEvents.forEach(type=>document.addEventListener(type,onMusicGesture,{passive:true}));
+  bgm.addEventListener('playing',removeMusicGestureListeners,{once:true});
   bgm.addEventListener('canplay',()=>{if(!specialActive&&bgm.paused)resumeBackgroundMusic();});
 }
 if(specialSong){
